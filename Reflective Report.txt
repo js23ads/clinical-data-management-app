@@ -1,0 +1,80 @@
+================================================================================
+REFLECTIVE REPORT
+Healthcare Management System Implementation
+
+Student: Jeet Swaminarayan
+Module: Software Architecture – Part 2
+
+================================================================================
+
+INTRODUCTION
+
+This reflective report describes the design and implementation process of the
+Healthcare Management System developed for Part 2 of the Software Architecture
+module. The main objective of this project was to transform the conceptual and
+design artefacts from Part 1 into a working Java-based application, while
+applying suitable architectural patterns and object-oriented programming
+principles. The final system was developed using the Model-View-Controller
+(MVC) architecture alongside the Singleton design pattern.
+
+TRANSLATION OF PART 1 DESIGNS TO IMPLEMENTATION
+
+The Part 1 class diagram acted as a foundation for the implementation of the
+system’s domain model. Core entities such as Patient, Appointment, Prescription,
+Referral, Doctor, and AdminStaff were implemented in accordance with the
+original design. The relationships defined in the diagram, including composition
+and aggregation, were preserved throughout development. For instance, Patient
+objects maintain strong associations with their medical records, while
+AdminStaff entities manage appointment-related activities.
+
+The use cases identified during Part 1 were directly translated into controller
+operations during implementation. Functionalities such as patient registration,
+appointment scheduling, prescription creation, and referral generation are
+handled by dedicated controller classes. This ensured strong alignment between
+the system analysis, design decisions, and the final implementation.
+
+MODEL-VIEW-CONTROLLER ARCHITECTURE IMPLEMENTATION
+
+The application follows a structured MVC architecture with clear separation of
+responsibilities across packages. The Model layer contains all core domain
+classes and focuses solely on data representation and basic behaviours.
+Encapsulation is maintained by keeping attributes private and exposing access
+through public getter and setter methods.
+
+The View layer is developed using Java Swing and provides a user-friendly,
+tab-based graphical interface. Components such as the MainFrame and individual
+panels enable users to perform CRUD operations via tables and dialog windows.
+No business logic is implemented within the view layer; all interactions are
+delegated to the controllers.
+
+The Controller layer handles application logic and acts as an intermediary
+between the model and the view. Controllers manage in-memory collections using
+ArrayList structures and ensure persistent storage through CSV file utilities.
+All create, update, and delete operations are immediately reflected in the CSV
+files, maintaining data consistency.
+
+DESIGN PATTERNS AND TECHNICAL APPROACH
+
+The Singleton design pattern is implemented within the ReferralManager class to
+provide centralised control over referral processing. This ensures that only one
+instance is responsible for managing referral queues, generating referral
+emails, and maintaining audit logs. This approach reflects real-world healthcare
+systems where referrals must be coordinated consistently and securely.
+
+CSV-based data persistence was selected to comply with the assignment
+requirements and to avoid the use of database systems. Developing custom CSV
+reader and writer utilities enhanced understanding of Java file input/output,
+data handling, and persistence strategies.
+
+CONCLUSION
+
+The Healthcare Management System effectively realises the Part 1 design through
+the application of MVC architecture and the Singleton design pattern. The
+project strengthened understanding of software architecture concepts,
+object-oriented design, and Java Swing development. Overall, the system meets
+the learning objectives of the module and demonstrates a successful transition
+from architectural design to a functional software application.
+
+================================================================================
+END OF REPORT
+================================================================================
